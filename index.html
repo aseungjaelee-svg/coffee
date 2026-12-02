@@ -43,8 +43,8 @@ section[id] { scroll-margin-top: 16px; }
 h2 { font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.18; letter-spacing: -.06em; font-weight: 950; }
 .section-head p { margin-top: 5px; }
 .filters { display: flex; gap: 7px; flex-wrap: wrap; }
-.filters button, .quiz-options button { border: var(--line); background: #fffdf8; padding: 5px 12px; border-radius: 20px; font-weight: 800; }
-.filters button:hover, .quiz-options button:hover { background: #f9e8bc; }
+.filters button { border: var(--line); background: #fffdf8; padding: 5px 12px; border-radius: 20px; font-weight: 800; }
+.filters button:hover:hover { background: #f9e8bc; }
 .filters button[aria-pressed="true"] { background: var(--mint); box-shadow: 2px 2px var(--ink); }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
 .card { border: var(--line); border-radius: 15px; background: #fffdf8; box-shadow: 3px 4px var(--ink); overflow: hidden; }
@@ -76,20 +76,15 @@ h2 { font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.18; letter-spacing:
 .brand-art { padding: 16px; }
 .brand-art img { display: block; width: min(100%, 240px); height: 62px; object-fit: contain; padding: 12px; border: var(--line); border-radius: 10px; background: #fffdf8; }
 .brand-source { display: inline-block; margin-top: 8px; font-size: .85rem; }
-.more-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .info { border: var(--line); border-radius: 14px; background: #fffdf8; padding: 21px; box-shadow: 3px 4px var(--ink); }
 .info h2 { font-size: 1.6rem; margin-bottom: 10px; }
 .info p + p { margin-top: 9px; }
-.quiz-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.quiz-options .right { background: var(--mint); }
-.quiz-options .wrong { background: #ffc4b5; }
-#feedback { min-height: 1.6em; font-weight: 750; }
 footer { padding: 21px 0; font-size: .88rem; }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 670px) {
   .wrap { width: calc(100% - 38px); }
-  .hero-layout, .more-layout { grid-template-columns: 1fr; }
+  .hero-layout { grid-template-columns: 1fr; }
   .beans-grid { grid-template-columns: 1fr; }
   .hero-layout { gap: 8px; }
   .hero-picture { margin-top: 6px; }
@@ -118,8 +113,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .verdict { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; padding: 1px 7px; border-radius: 20px; font-weight: 800; font-size: .86em; }
 .verdict::before { content: ""; width: .65em; height: .65em; border-radius: 50%; background: currentColor; }
 .verdict-fact { color: #14512f; background: #dcf5e2; }
-.verdict-partial { color: #684700; background: #ffecaa; }
-.verdict-false { color: #8c2323; background: #ffe1df; }
 @media (max-width: 550px) {
   .bar { flex-wrap: wrap; gap: 6px; padding-block: 9px; }
   nav { flex-wrap: wrap; }
@@ -310,15 +303,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="card-copy">
           <h3>카페모카</h3>
           <p class="ingredients">에스프레소 + 우유 + 초콜릿</p>
-          <p>우유를 넣은 커피에 초콜릿을 더해 달콤해요.</p>
+          <p>에스프레소와 우유에 초콜릿을 더해요. 단맛은 어떤 초콜릿을 얼마나 넣는지에 따라 달라져요.</p>
         </div>
       </article>
       <article class="card glass ice" data-group="black" style="--back: #cbe9f7; --cup: #ab7856; --liquid: #60412b">
         <div class="card-art" aria-hidden="true"><span class="drink"><i></i><b></b></span></div>
         <div class="card-copy">
           <h3>콜드브루</h3>
-          <p class="ingredients">원두 + 차가운 물</p>
-          <p>차가운 물에 원두 가루를 오래 담가 커피 맛을 천천히 우려내요.</p>
+          <p class="ingredients">원두 + 찬물 또는 실온의 물</p>
+          <p>보통 찬물이나 실온의 물에 원두 가루를 오래 담가 커피 맛을 우려내요. 실온의 물은 방 안의 온도와 비슷한 물이에요.</p>
         </div>
       </article>
       <article class="card " data-group="black" style="--back: #efdbb6; --cup: #ffd778; --liquid: #704327">
@@ -326,7 +319,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="card-copy">
           <h3>드립 커피</h3>
           <p class="ingredients">원두 + 뜨거운 물</p>
-          <p>거름종이에 담긴 원두 가루 위로 뜨거운 물을 부어요. 커피가 아래로 방울방울 떨어져요.</p>
+          <p>뜨거운 물이 원두 가루와 거름망을 지나 아래로 떨어져요. 거름망으로는 종이나 금속으로 만든 것을 쓸 수 있어요.</p>
         </div>
       </article>
       <article class="card glass scoop" data-group="sweet" style="--back: #d4e9b6; --cup: #ddb175; --liquid: #faf1d4">
@@ -384,7 +377,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="bean-art brand-art"><img src="data:image/gif;base64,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" alt="이디야커피 로고"></div>
         <div class="bean-copy">
           <h3>이디야커피</h3>
-          <p>2001년에 첫 가게를 열었어요. 부담을 줄인 가격에 커피를 파는 것을 목표로 삼고 있어요.</p>
+          <p>2001년에 첫 가게인 중앙대점을 열었어요.</p>
           <a class="brand-source" href="https://www.ediya.com/images/main/kor_brochure_2025.pdf#page=5">이디야커피 공식 소개</a>
         </div>
       </article>
@@ -392,7 +385,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="bean-art brand-art"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAABhCAYAAADV2Bo7AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDkuMS1jMDAyIDc5LmExY2QxMmY0MSwgMjAyNC8xMS8wOC0xNjowOToyMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI2LjIgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjg4MTlFQTRGN0UzRjExRjBCOTA0QjM0OEI2MTI1MkY2IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjg4MTlFQTUwN0UzRjExRjBCOTA0QjM0OEI2MTI1MkY2Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6ODgxOUVBNEQ3RTNGMTFGMEI5MDRCMzQ4QjYxMjUyRjYiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6ODgxOUVBNEU3RTNGMTFGMEI5MDRCMzQ4QjYxMjUyRjYiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz67QXPvAAAekklEQVR42uxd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" alt="메가MGC커피 로고"></div>
         <div class="bean-copy">
           <h3>메가MGC커피</h3>
-          <p>큰 컵에 담긴 음료로 알려진 카페예요. 커피에 쓰는 원두는 모두 아라비카예요.</p>
+          <p>큰 컵에 담긴 음료로 알려진 카페예요. 공식 소개에 따르면, 회사는 아라비카 원두를 볶아 가맹점에 보내요.</p>
           <a class="brand-source" href="https://www.mega-mgccoffee.com/about/brand/">메가MGC커피 공식 소개</a>
         </div>
       </article>
@@ -407,21 +400,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
   </section>
   <div class="more">
-    <div class="wrap more-layout">
+    <div class="wrap">
       <section class="info" aria-labelledby="bean-title">
         <h2 id="bean-title">원두는 어디에서 올까?</h2>
-        <p>커피나무 열매 속에는 씨앗이 있어요. 이 씨앗을 볶은 것이 바로 <strong>원두</strong>예요.</p>
+        <p>커피나무 열매 속에는 씨앗이 있어요. 열매에서 꺼내 말린 씨앗을 <strong>생두</strong>라고 해요. 이 생두를 볶으면 우리가 흔히 보는 갈색 원두가 돼요.</p>
         <p>볶은 원두를 잘게 갈고 물을 만나게 하면 커피의 맛과 향이 물에 우러나요.</p>
-      </section>
-      <section class="info" id="quiz" aria-labelledby="quiz-title">
-        <h2 id="quiz-title">한 문제 퀴즈</h2>
-        <p id="question">에스프레소에 물을 더하면 어떤 커피가 될까요?</p>
-        <div class="quiz-options" role="group" aria-labelledby="question">
-          <button type="button" data-correct="false">카페라테</button>
-          <button type="button" data-correct="true">아메리카노</button>
-          <button type="button" data-correct="false">카페모카</button>
-        </div>
-        <p id="feedback" role="status"></p>
       </section>
     </div>
   </div>
@@ -429,13 +412,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="section-head">
       <div>
         <h2 id="fact-check-title">팩트체크</h2>
-        <p>커피 도감의 설명과 퀴즈 선택지를 자료와 대조했어요.</p>
+        <p>커피와 원두, 카페 브랜드의 설명을 자료와 대조했어요.</p>
       </div>
     </div>
     <p class="fact-legend">
       <span><span class="verdict verdict-fact">팩트</span> 자료로 확인</span>
-      <span><span class="verdict verdict-partial">부분사실</span> 일부 확인 또는 조건이 더 필요</span>
-      <span><span class="verdict verdict-false">거짓</span> 근거와 어긋남</span>
     </p>
     <table class="fact-table" aria-labelledby="fact-check-title">
       <thead><tr><th scope="col">페이지의 주장</th><th scope="col">확인 결과와 출처</th><th scope="col">판정</th></tr></thead>
@@ -452,11 +433,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <tr><th scope="row">카푸치노는 에스프레소, 우유, 우유 거품으로 만든다.</th><td>에스프레소에 데운 우유와 우유 거품을 더한다. <span class="fact-sources"><a href="https://athome.starbucks.com/learn/heart-starbucks-crafted-coffee">스타벅스 음료 레시피</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">카푸치노는 보통 카페라테보다 거품 층이 두껍다.</th><td>두 음료의 전형적인 레시피에서 카푸치노에 거품을 더 많이 쓴다. <span class="fact-sources"><a href="https://athome.starbucks.com/learn/heart-starbucks-crafted-coffee">스타벅스 음료 레시피</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">카페모카는 에스프레소, 우유, 초콜릿으로 만든다.</th><td>일반적인 카페모카는 에스프레소와 우유에 초콜릿 소스를 더한다. <span class="fact-sources"><a href="https://stories.starbucks.com/asia/stories/2025/asia-pacifics-top-5-starbucks-coffees-a-celebration-of-everyday-favorites/">스타벅스 모카 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">카페모카는 초콜릿을 더해 달콤하다.</th><td>달콤한 초콜릿 소스를 쓰는 레시피가 일반적이며 단맛은 재료에 따라 달라진다. <span class="fact-sources"><a href="https://stories.starbucks.com/asia/stories/2025/asia-pacifics-top-5-starbucks-coffees-a-celebration-of-everyday-favorites/">스타벅스 모카 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">콜드브루는 원두와 차가운 물로 만든다.</th><td>차가운 물과 실온 물을 모두 쓸 수 있다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/cold-brew-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-partial">부분사실</span></td></tr>
-          <tr><th scope="row">콜드브루는 차가운 물에 원두 가루를 오래 담가 우린다.</th><td>찬물에 오래 담가 우리는 방식은 맞다. 실온 물로도 우릴 수 있다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/cold-brew-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-partial">부분사실</span></td></tr>
+          <tr><th scope="row">카페모카의 단맛은 넣는 초콜릿에 따라 달라진다.</th><td>스타벅스의 카페모카는 초콜릿이 들어간 모카 소스를 쓰는 예다. <span class="fact-sources"><a href="https://stories.starbucks.com/asia/stories/2025/asia-pacifics-top-5-starbucks-coffees-a-celebration-of-everyday-favorites/">스타벅스 모카 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
+          <tr><th scope="row">콜드브루는 찬물이나 실온의 물로 우릴 수 있다.</th><td>두 온도의 물을 모두 쓸 수 있다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/cold-brew-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
+          <tr><th scope="row">콜드브루는 보통 원두 가루를 물에 오래 담가 우린다.</th><td>원두 가루를 물에 오래 담가 우리는 방법이 널리 쓰인다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/cold-brew-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">드립 커피는 원두와 뜨거운 물로 만든다.</th><td>뜨거운 물이 원두 가루를 통과하며 커피를 추출한다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/drip-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">드립 커피는 거름종이에 담긴 원두 가루 위로 뜨거운 물을 붓는다.</th><td>종이 필터를 쓰는 방식은 흔하다. 금속이나 천 필터도 쓸 수 있다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/drip-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-partial">부분사실</span></td></tr>
+          <tr><th scope="row">드립 커피에 종이나 금속 필터를 쓸 수 있다.</th><td>뜨거운 물이 원두 가루와 필터를 지나 아래로 떨어진다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/drip-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">드립 커피는 아래로 떨어진다.</th><td>추출된 커피가 필터를 지나 아래 용기에 모인다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/drip-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">아포가토는 아이스크림과 에스프레소로 만든다.</th><td>바닐라 아이스크림과 에스프레소를 함께 쓰는 대표 레시피가 있다. <span class="fact-sources"><a href="https://www.nespresso.com/ncp/res/generated/recipes/280AFF_en_SG.pdf#page=1">네스프레소 레시피</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">아포가토는 차가운 아이스크림 위에 뜨거운 에스프레소를 붓는 디저트다.</th><td>아이스크림 위에 갓 내린 뜨거운 커피를 붓는다. <span class="fact-sources"><a href="https://www.nespresso.com/ncp/res/generated/recipes/280AFF_en_SG.pdf#page=1">네스프레소 레시피</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
@@ -478,23 +459,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <tr class="fact-group"><th scope="rowgroup" colspan="3">카페 브랜드</th></tr>
           <tr><th scope="row">소개된 카페 세 곳은 모두 한국에서 시작했다.</th><td>이디야는 중앙대점, 메가MGC커피는 서울 마포구 직영점, 투썸플레이스는 신촌점에서 시작했다. <span class="fact-sources"><a href="https://ediya.com/C/contents/history.html">이디야 공식 연혁</a> · <a href="https://assa-franchise.s3.amazonaws.com/franchise_292586.pdf#page=9">메가MGC커피 가맹 정보공개서</a> · <a href="https://mcdn.twosome.co.kr/upload/home/contents/brandBook.pdf#page=3">투썸플레이스 공식 연혁</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">이디야커피는 2001년에 첫 가게를 열었다.</th><td>공식 연혁에 2001년 1호 중앙대점이 기록돼 있다. <span class="fact-sources"><a href="https://ediya.com/C/contents/history.html">이디야 공식 연혁</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">이디야커피는 부담을 줄인 가격에 커피를 파는 것을 목표로 한다.</th><td>이디야는 커피를 합리적인 가격에 제공하겠다는 방향을 밝히고 있다. <span class="fact-sources"><a href="https://www.ediya.com/C/contents/company.html">이디야 공식 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
+          <tr><th scope="row">이디야커피의 첫 가게는 중앙대점이다.</th><td>이디야 공식 연혁은 중앙대점을 1호점으로 기록한다. <span class="fact-sources"><a href="https://ediya.com/C/contents/history.html">이디야 공식 연혁</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">메가MGC커피는 큰 컵에 담긴 음료로 알려져 있다.</th><td>공식 브랜드 소개에서 대용량을 대표 특징으로 내세운다. <span class="fact-sources"><a href="https://www.mega-mgccoffee.com/about/brand/">메가MGC커피 공식 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">메가MGC커피가 커피에 쓰는 원두는 모두 아라비카다.</th><td>공식 소개는 가맹점에 100% 아라비카 원두를 공급한다고 밝힌다. 확인한 공개 자료로는 별도 메뉴까지 모두 같은지 확인하기 어렵다. <span class="fact-sources"><a href="https://www.mega-mgccoffee.com/about/brand/">메가MGC커피 공식 소개</a> · <a href="https://www.mega-mgccoffee.com/menu/menu.php?page=3">메가MGC커피 메뉴</a></span></td><td><span class="verdict verdict-partial">부분사실</span></td></tr>
+          <tr><th scope="row">메가MGC커피는 가맹점에 아라비카 원두를 공급한다고 밝힌다.</th><td>공식 소개에 가맹점에 공급하는 원두와 국내 로스팅을 안내한다. <span class="fact-sources"><a href="https://www.mega-mgccoffee.com/about/brand/">메가MGC커피 공식 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">투썸플레이스의 첫 가게는 서울 신촌에 문을 열었다.</th><td>공식 연혁에 2002년 1호 신촌점이 기록돼 있다. <span class="fact-sources"><a href="https://mcdn.twosome.co.kr/upload/home/contents/brandBook.pdf#page=3">투썸플레이스 공식 연혁</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">투썸플레이스는 커피와 함께 딸기를 올린 초콜릿 케이크 같은 디저트를 판다.</th><td>공식 자료에서 커피와 디저트를 판매하며 생딸기를 올린 스초생을 소개한다. <span class="fact-sources"><a href="https://mcdn.twosome.co.kr/upload/home/contents/brandBook.pdf#page=3">투썸플레이스 공식 연혁</a> · <a href="https://d-mcdn.twosome.co.kr/ev/eventCakeDtl.do?annoSeqNo=260410">투썸플레이스 공식 메뉴</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
+          <tr><th scope="row">투썸플레이스는 커피와 함께 딸기를 올린 초콜릿 케이크 같은 디저트를 판다.</th><td>공식 자료에서 커피와 디저트를 판매하며 생딸기를 올린 스초생을 소개한다. <span class="fact-sources"><a href="https://mcdn.twosome.co.kr/upload/home/contents/brandBook.pdf#page=3">투썸플레이스 공식 연혁</a> · <a href="https://mcdn.twosome.co.kr/upload/home/contents/brandBook.pdf#page=23">투썸플레이스 공식 디저트 소개</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
         </tbody>
         <tbody>
           <tr class="fact-group"><th scope="rowgroup" colspan="3">원두의 정체와 추출</th></tr>
           <tr><th scope="row">커피나무 열매 속에는 씨앗이 있다.</th><td>커피 열매 안에 커피 씨앗이 들어 있다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/origins/what-is-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">커피 씨앗을 볶으면 원두가 된다.</th><td>볶기 전에는 생두, 볶은 뒤에는 볶은 원두라고 부른다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/origins/what-is-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
+          <tr><th scope="row">커피 씨앗을 말려 생두를 얻고, 볶아서 갈색 원두를 만든다.</th><td>커피 열매를 가공하고 씨앗을 말린 뒤 볶는다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/origins/what-is-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
           <tr><th scope="row">볶은 원두를 갈아 물에 닿게 하면 맛과 향이 우러난다.</th><td>물에 닿은 원두 가루에서 맛과 향을 내는 성분이 추출된다. <span class="fact-sources"><a href="https://www.aboutcoffee.org/brewing/drip-coffee/">미국커피협회</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-        </tbody>
-        <tbody>
-          <tr class="fact-group"><th scope="rowgroup" colspan="3">퀴즈</th></tr>
-          <tr><th scope="row">에스프레소에 물을 더하면 아메리카노가 된다.</th><td>퀴즈 정답이다. 커피 도감의 아메리카노 설명과 같다. <span class="fact-sources"><a href="https://athome.starbucks.com/recipe/caffe-americano">스타벅스 아메리카노 레시피</a></span></td><td><span class="verdict verdict-fact">팩트</span></td></tr>
-          <tr><th scope="row">에스프레소에 물을 더하면 카페라테가 된다.</th><td>퀴즈 오답이다. 카페라테의 기본 재료는 에스프레소와 우유다. <span class="fact-sources"><a href="https://athome.starbucks.com/learn/heart-starbucks-crafted-coffee">스타벅스 음료 레시피</a></span></td><td><span class="verdict verdict-false">거짓</span></td></tr>
-          <tr><th scope="row">에스프레소에 물을 더하면 카페모카가 된다.</th><td>퀴즈 오답이다. 카페모카에는 우유와 초콜릿이 들어간다. <span class="fact-sources"><a href="https://stories.starbucks.com/asia/stories/2025/asia-pacifics-top-5-starbucks-coffees-a-celebration-of-everyday-favorites/">스타벅스 모카 소개</a></span></td><td><span class="verdict verdict-false">거짓</span></td></tr>
         </tbody>
     </table>
   </section>
@@ -513,22 +488,6 @@ for (const filter of filters) {
       card.hidden = filter.dataset.filter !== "all" &&
         !card.dataset.group.split(" ").includes(filter.dataset.filter);
     }
-  });
-}
-
-const answers = document.querySelectorAll("[data-correct]");
-const feedback = document.getElementById("feedback");
-
-for (const answer of answers) {
-  answer.addEventListener("click", () => {
-    for (const button of answers) {
-      button.classList.remove("right", "wrong");
-    }
-    const correct = answer.dataset.correct === "true";
-    answer.classList.add(correct ? "right" : "wrong");
-    feedback.textContent = correct
-      ? "정답! 에스프레소에 물을 더하면 아메리카노예요."
-      : "다시 골라 봐요! 재료가 에스프레소와 물인 커피를 찾아요.";
   });
 }
 </script>
